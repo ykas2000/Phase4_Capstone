@@ -6,6 +6,7 @@ from app.models import DeviceCreate, DeviceResponse, StatusUpdate
 from app.routes.dependencies import get_device_service
 from app.services.device_service import (
     DeviceAlreadyExistsError,
+    DeviceHasAlertsError,
     DeviceNotFoundError,
     DeviceService,
 )
@@ -56,3 +57,22 @@ def update_device_status(
         return service.update_status(device_id, payload)
     except DeviceNotFoundError as error:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Device not found") from error
+
+
+@router.delete(
+    "/{device_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={
+        404: {"description": "Device not found."},
+        409: {"description": "Device has alerts and cannot be deleted."},
+    },
+)
+def delete_device(device_id: str, service: DeviceService = Depends(get_device_service)) -> None:
+    try:
+        service.delete_device(device_id)
+    except DeviceNotFoundError as error:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Device not found") from error
+    except DeviceHasAlertsError as error:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Device has alerts and cannot be deleted"
+        ) from error

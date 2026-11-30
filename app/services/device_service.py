@@ -11,6 +11,10 @@ class DeviceNotFoundError(Exception):
     pass
 
 
+class DeviceHasAlertsError(Exception):
+    pass
+
+
 class DeviceService:
     def __init__(self, repository: InMemoryDeviceRepository) -> None:
         self._repository = repository

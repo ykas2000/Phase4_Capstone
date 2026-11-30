@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models import Alert, Device
 from app.models import AlertResponse, DeviceCreate, DeviceResponse, StatusUpdate
-from app.services.device_service import DeviceAlreadyExistsError
+from app.services.device_service import DeviceAlreadyExistsError, DeviceHasAlertsError
 
 
 class MySqlDeviceRepository:
@@ -41,6 +41,8 @@ class MySqlDeviceRepository:
             self._session.rollback()
             if error.orig.args and error.orig.args[0] == 1062:
                 raise DeviceAlreadyExistsError() from error
+            if error.orig.args and error.orig.args[0] == 1451:
+                raise DeviceHasAlertsError() from error
             raise
         except Exception:
             self._session.rollback()

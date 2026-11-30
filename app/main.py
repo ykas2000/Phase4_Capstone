@@ -1,6 +1,7 @@
 import os
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.repositories.device_repository import InMemoryDeviceRepository
@@ -12,6 +13,13 @@ from app.services.device_service import DeviceService
 
 def create_app(storage: str | None = None) -> FastAPI:
     app = FastAPI(title="NetPulse API", version=__version__)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.state.storage = storage or os.getenv("NETPULSE_STORAGE", "memory").lower()
     if app.state.storage not in {"memory", "mysql"}:
         raise ValueError("NETPULSE_STORAGE must be 'memory' or 'mysql'")
