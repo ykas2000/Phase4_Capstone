@@ -2,6 +2,14 @@
 
 Minimal FastAPI device API. Device data is stored in memory and resets when the process restarts.
 
+<img width="2879" height="1732" alt="Screenshot 2026-11-30 113258" src="https://github.com/user-attachments/assets/1e58a727-0c51-4fc7-a582-b50cba4e7217" />
+
+<img width="2879" height="1722" alt="Screenshot 2026-11-30 113315" src="https://github.com/user-attachments/assets/0837b6a8-fe9f-4049-9a18-f4c3de794940" />
+
+<img width="2879" height="1720" alt="Screenshot 2026-11-30 113326" src="https://github.com/user-attachments/assets/2779d29d-6e19-4fc1-9090-031479cb5d24" />
+
+<img width="2879" height="1724" alt="Screenshot 2026-11-30 113411" src="https://github.com/user-attachments/assets/e17f54a3-3f80-4e81-82ae-0c827846a94b" />
+
 
 <img width="2879" height="1722" alt="Screenshot 2026-11-27 095612" src="https://github.com/user-attachments/assets/34c83780-436a-477e-9c1f-42b73a45ac75" />
 
