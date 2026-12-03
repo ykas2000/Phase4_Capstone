@@ -23,7 +23,8 @@ def test_orm_tables_compile_for_mysql() -> None:
     alerts = Alert.__table__
 
     assert set(devices.columns.keys()) == {
-        "device_id", "name", "device_type", "ip_address", "status", "location", "created_at", "updated_at"
+        "device_id", "name", "device_type", "ip_address", "status", "location",
+        "provisioning_status", "created_at", "updated_at"
     }
     assert devices.c.device_id.primary_key
     assert devices.c.location.nullable

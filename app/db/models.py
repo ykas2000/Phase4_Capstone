@@ -19,6 +19,9 @@ class Device(Base):
     ip_address: Mapped[str] = mapped_column(String(15), nullable=False)
     status: Mapped[str] = mapped_column(String(10), nullable=False, default="online")
     location: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    provisioning_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="ACTIVE", server_default="ACTIVE"
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=utc_now)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, default=utc_now, onupdate=utc_now

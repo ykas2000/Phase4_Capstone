@@ -5,6 +5,7 @@ from sqlalchemy import create_engine, pool
 
 from app.config import DATABASE_URL
 from app.db.models import Base
+import app.sagas.models  # noqa: F401  registers saga tables on Base.metadata
 
 
 if context.config.config_file_name is not None:
