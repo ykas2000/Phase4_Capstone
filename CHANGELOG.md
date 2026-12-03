@@ -2,6 +2,30 @@
 
 All notable changes to NetPulse are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - saga-workflows
+
+Distributed Saga patterns (NetPulse Saga Patterns Lab 01, Labs 1–4).
+
+### Added
+- **Lab 1 – Orchestration:** `app/sagas/orchestrator.py` `TargetOnboardingSaga` runs `register_node` →
+  `assign_probe_slot` → `enable_alert_rule`, each in its own transaction, and compensates completed steps in
+  LIFO order (`disable_alert_rule`, `release_probe_slot`, `deactivate_node`). Deactivation marks the device
+  `DEPROVISIONED` instead of deleting it. State lives in `saga_executions` and `saga_step_logs`.
+- **Lab 2 – Idempotency & outbox:** `IdempotentStepExecutor` guards every step with the key
+  `saga_id:step_name:direction` and writes the domain event to `outbox_events` in the same commit.
+  Compensating a step that never ran is recorded as `NO_OP_COMPENSATED`; `SagaStepTimeout` also compensates
+  the uncertain step.
+- **Lab 3 – Choreography:** `app/sagas/choreography.py` adds `EventEnvelope` events (`ProbeMarkedOffline`,
+  `IncidentOpened`, `EscalationNotified`, `EscalationFailed`), a swappable `EventBus`, `IncidentService` and
+  `NotificationService`, `event_id` de-duplication, and a cyclic-loop guard.
+- **Lab 4 – Retries & DLQ:** compensations retry 3 times with jittered exponential backoff, then the saga
+  becomes `COMPENSATION_FAILED`, a `saga_dead_letters` row and a HIGH-priority `SagaInterventionRequired`
+  event are written, and `resume_failed_compensation(saga_id)` continues from the failed step.
+- Migration `20261203_0003` (saga, outbox, idempotency, probe slot and alert rule tables;
+  `devices.provisioning_status`).
+- Operator CLI: `python -m app.sagas.cli demo|status|resume`; `demo` writes `Saga/saga_report.html`.
+- Tests in `tests/sagas/` (24 tests).
+
 ## [0.2.0] - 2026-11-27
 
 MySQL persistence and Alembic migrations (Steps 9–13).
