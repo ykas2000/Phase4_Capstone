@@ -1,4 +1,4 @@
-# NetPulse – Distributed Saga Patterns (Labs 1–4)
+# NetPulse – Distributed Saga Patterns
 
 > **Branch:** `saga-workflows` · **Repository:** [ykas2000/Phase4_Capstone](https://github.com/ykas2000/Phase4_Capstone/tree/saga-workflows)
 > **Lab guide:** [NetPulse_Saga_Patterns_Lab01.docx](NetPulse_Saga_Patterns_Lab01.docx) · **Live report:** [saga_report.html](saga_report.html)
@@ -7,6 +7,27 @@
 ![Saga execution report – summary](screenshots/00_saga_report_summary.png)
 
 ---
+
+<img width="2879" height="1732" alt="Screenshot 2026-11-30 113258" src="https://github.com/user-attachments/assets/d83c204b-aac3-4842-9ace-06fc35878be7" />
+
+<img width="2879" height="1722" alt="Screenshot 2026-11-30 113315" src="https://github.com/user-attachments/assets/5675a319-14ab-4e3d-8e48-7159e184710a" />
+
+<img width="2879" height="1720" alt="Screenshot 2026-11-30 113326" src="https://github.com/user-attachments/assets/b2bae274-f35b-49b8-a39a-872c894a8c2c" />
+
+<img width="2879" height="1724" alt="Screenshot 2026-11-30 113411" src="https://github.com/user-attachments/assets/410ee463-f405-4c7c-9747-04e998d1b0e7" />
+
+## Saga Report 
+
+<img width="2879" height="1723" alt="Screenshot 2026-12-03 144508" src="https://github.com/user-attachments/assets/317c9147-a58c-43c3-aba5-ba3711d637fe" />
+
+<img width="2879" height="1632" alt="Screenshot 2026-12-03 144943" src="https://github.com/user-attachments/assets/e6061721-fb8c-4c1c-9ae1-98bfc2129c34" />
+
+<img width="2879" height="1411" alt="Screenshot 2026-12-03 144522" src="https://github.com/user-attachments/assets/05cc5a98-85ad-424f-879e-b8ecd68a6eb4" />
+
+<img width="2879" height="1640" alt="Screenshot 2026-12-03 145004" src="https://github.com/user-attachments/assets/e8f2f694-a33f-40e5-adce-fd2cb940f1ea" />
+
+
+
 
 ## Table of Contents
 
